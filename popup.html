@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <style>
+    :root {
+      --primary: #111827;
+      --primary-hover: #000000;
+      --text-main: #1F2937;
+      --text-muted: #6B7280;
+      --border: #E5E7EB;
+      --bg-hover: #F3F4F6;
+      --error-bg: #FEE2E2;
+      --error-text: #991B1B;
+      --success-bg: #D1FAE5;
+      --success-text: #065F46;
+      --info-bg: #F3F4F6;
+      --info-text: #374151;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 340px;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      margin: 0;
+      color: var(--text-main);
+      background: #FFFFFF;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .logo {
+      height: 24px;
+      width: auto;
+      margin-right: 8px;
+    }
+
+    .status {
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      line-height: 1.4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .status.success {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .status.error {
+      background: var(--error-bg);
+      color: var(--error-text);
+    }
+
+    .status.info {
+      background: var(--info-bg);
+      color: var(--info-text);
+    }
+
+    .status.saving {
+      background: #FEF3C7;
+      color: #92400E;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 14px;
+      transition: all 0.2s;
+      background: #fff;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    input::placeholder {
+      color: #9CA3AF;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    }
+
+    button.primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    button.primary:disabled {
+      background: #D1D5DB;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    button.secondary {
+      background: white;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    button.secondary:hover {
+      background: var(--bg-hover);
+      border-color: #D1D5DB;
+    }
+
+    .settings {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .settings-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .settings-header h2 {
+      font-size: 14px;
+      font-weight: 600;
+      margin: 0;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .settings-toggle {
+      font-size: 12px;
+      color: var(--text-muted);
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px 8px;
+      width: auto;
+      border-radius: 4px;
+    }
+
+    .settings-toggle:hover {
+      background: var(--bg-hover);
+      color: var(--text-main);
+    }
+
+    .settings-content {
+      display: none;
+    }
+
+    .settings-content.show {
+      display: block;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    .help-text {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      margin-bottom: 0;
+    }
+
+    a {
+      color: var(--text-main);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    a:hover {
+      color: black;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <img src="public/logo-dark.svg" alt="Logo" class="logo">
+  </header>
+
+  <div id="status" class="status info">Navigate to a Tweet to save it</div>
+
+  <button id="saveBtn" class="primary">
+    <span>Save to Linear</span>
+  </button>
+
+  <div class="settings">
+    <div class="settings-header">
+      <h2>Settings</h2>
+      <button class="settings-toggle" id="toggleSettings">Configure</button>
+    </div>
+
+    <div class="settings-content" id="settingsContent">
+      <div class="form-group">
+        <label for="apiKey">Linear API Key</label>
+        <input type="password" id="apiKey" placeholder="lin_api_...">
+        <p class="help-text">
+          Generate in <a href="https://linear.app/settings/api" target="_blank">Linear Settings → API</a>
+        </p>
+      </div>
+
+      <div class="form-group">
+        <label for="teamId">Team ID</label>
+        <input type="text" id="teamId" placeholder="e.g. ENG">
+        <p class="help-text">
+          The team identifier (e.g., "ENG" from ENG-123)
+        </p>
+      </div>
+
+      <button id="saveSettings" class="secondary">Save Settings</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>

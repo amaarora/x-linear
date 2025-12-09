@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Tweet to Linear",
+  "version": "1.0",
+  "description": "One-click save tweets to Linear",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://x.com/*"
+  ],
+  "icons": {
+    "16": "public/linear-icon.png",
+    "48": "public/linear-icon.png",
+    "128": "public/linear-icon.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Save to Linear",
+    "default_icon": {
+      "16": "public/linear-icon.png",
+      "48": "public/linear-icon.png",
+      "128": "public/linear-icon.png"
+    }
+  }
+}
